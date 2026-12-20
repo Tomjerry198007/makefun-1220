@@ -1,15 +1,14 @@
-"""Birthday excuse, delivered as a single line for the judge."""
+"""A toddler negotiates bedtime terms, cookie included."""
 
-import os
+from pathlib import Path
 
-TEXT = "I didn't forget your birthday; I remembered it at 3 a.m. three days early and trusted Future Me, who has never once been trustworthy."
-
-
-def emit() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(TEXT)
+LINE = "Deal: I wear the pajamas, you read two books, and the cookie comes too because it is scared of the kitchen."
 
 
-if __name__ == "__main__":
-    emit()
+def run() -> None:
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(LINE, encoding="utf-8")
+
+
+run()
