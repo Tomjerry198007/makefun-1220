@@ -1,15 +1,14 @@
-"""One condiment packet, upgraded into burger sauce."""
+"""The router finally tells the truth about the meeting."""
 
-import pathlib
-
-RECIPE = "Turn one ketchup packet into burger sauce: stir in mayo, a splash of pickle juice, and black pepper; it tastes like the drive-thru secret menu."
+CONFESSION = "I didn't die during your meeting; I saw 47 tabs, three updates, and your cousin streaming in 4K, and I chose silence over another public breakdown."
 
 
-def save_entry() -> None:
-    folder = pathlib.Path("/output")
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(RECIPE, encoding="utf-8")
+def main() -> None:
+    import os
+
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(CONFESSION)
 
 
-if __name__ == "__main__":
-    save_entry()
+main()
